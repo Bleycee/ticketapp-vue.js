@@ -34,6 +34,16 @@ body {
   color: #ff5722;
 }
 
+a.logo {
+  border: none;
+  text-decoration: none;
+  color: #ff5722;
+}
+
+a.logo:hover {
+  color: #ff5722;
+}
+
 .nav-buttons a,
 .nav-buttons button {
   margin-left: 15px;
@@ -92,14 +102,12 @@ body {
   opacity: 0.95;
 }
 
-.hero-buttons button,
 .hero-buttons a {
   margin: 0 10px;
   padding: 16px 40px;
   font-size: 16px;
   border: none;
   border-radius: 8px;
-  cursor: pointer;
   font-weight: 600;
   transition: all 0.3s;
 }
@@ -123,78 +131,6 @@ body {
 .hero-secondary:hover {
   background: rgba(255,255,255,0.1);
 }
-
-/* Decorative Circles */
-.circle-1 {
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  top: -100px;
-  right: 100px;
-  z-index: 1;
-}
-
-.circle-2 {
-  position: absolute;
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  bottom: 50px;
-  left: 50px;
-  z-index: 1;
-}
-
-/* Wave */
-.wave {
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 100%;
-  z-index: 1;
-}
-
-/* Footer */
-.footer {
-  background: #333;
-  color: white;
-  padding: 30px 0;
-  text-align: center;
-  margin-top: 80px;
-}
-
-.footer p {
-  opacity: 0.8;
-}
-
-/* Link styles */
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-a.logo {
-  border: none;
-  text-decoration: none;
-  color: #ff5722;
-}
-
-a.logo:hover {
-  color: #ff5722;
-}
-
-/* Make Links work as buttons */
-a.btn-login,
-a.btn-start,
-a.hero-primary,
-a.hero-secondary {
-  display: inline-block;
-  text-align: center;
-  text-decoration: none;
-}
-
 /* Features Section */
 .features {
   padding: 80px 0;
@@ -317,6 +253,60 @@ a.hero-secondary {
   color: #666;
   line-height: 1.6;
 }
+/* Decorative Circles */
+.circle-1 {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  top: -100px;
+  right: 100px;
+  z-index: 1;
+}
+
+.circle-2 {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  bottom: 50px;
+  left: 50px;
+  z-index: 1;
+}
+
+/* Wave */
+.wave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  z-index: 1;
+}
+
+/* Footer */
+.footer {
+  background: #333;
+  color: white;
+  padding: 30px 0;
+  text-align: center;
+  margin-top: 80px;
+}
+
+.footer p {
+  opacity: 0.8;
+}
+
+/* Make Links work as buttons */
+.btn-login,
+.btn-start,
+.hero-primary,
+.hero-secondary {
+  display: inline-block;
+  text-align: center;
+
+}
 
 /* Responsive */
 @media (max-width: 768px) {
@@ -328,8 +318,7 @@ a.hero-secondary {
     font-size: 16px;
   }
   
-  .hero-buttons button,
-  .hero-buttons a {
+  .hero-buttons button {
     display: block;
     width: 100%;
     margin: 10px 0;
@@ -339,6 +328,7 @@ a.hero-secondary {
     display: none;
   }
 }
+
 /* Auth Pages */
 .auth-page {
   min-height: 100vh;
@@ -435,6 +425,22 @@ a.hero-secondary {
   text-align: center;
   margin-top: 20px;
   color: #666;
+}
+
+.auth-link span {
+  color: #ff5722;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.auth-link span:hover {
+  text-decoration: underline;
+}
+
+/* Link styles */
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
 .auth-link a {
@@ -560,6 +566,7 @@ a.hero-secondary {
 .btn-logout:hover {
   background: #d32f2f;
 }
+
 /* Ticket Management */
 .ticket-page {
   min-height: 100vh;
@@ -868,3 +875,105 @@ a.hero-secondary {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==== Landing Page Navbar (Scoped) ==== */
+.landing-page .landing-navbar {
+  background: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  padding: 20px 0;
+  position: relative;
+  z-index: 1000;
+}
+
+.landing-page .landing-nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.landing-page .landing-logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ff5722;
+  text-decoration: none;
+}
+
+/* Hamburger Menu */
+.landing-page .landing-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 18px;
+  cursor: pointer;
+  
+}
+
+.landing-page .landing-hamburger span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: #ff5722;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+
+}
+
+.landing-page .landing-hamburger.active span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+
+.landing-page .landing-hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.landing-page .landing-hamburger.active span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* Nav buttons default */
+.landing-page .landing-nav-buttons a {
+  margin: 15px;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+/* Responsive behavior */
+@media (max-width: 768px) {
+  .landing-page .landing-hamburger {
+    display: flex;
+  }
+
+  .landing-page .landing-nav-buttons {
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    flex-direction: column;
+    width: 200px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    
+  }
+
+  .landing-page .landing-nav-buttons.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    
+  }
+
+  .landing-page .landing-nav-buttons a {
+    margin: 10px 0;
+    text-align: center;
+    width: 100%;
+  }
+}
+
+
